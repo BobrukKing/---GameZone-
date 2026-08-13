@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-проект «GameZone»</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>«GameZone»</h1>
+    </header>
+
+    <main>
+
+        <nav>
+            <ul>
+                <li><a href="#tic-tac-toe">Хрестик-нулики</a></li>
+                <li><a href="#guess-number">Вгадай число</a></li>
+                <li><a href="#dice-generator">Генератор кубиків</a></li>
+            </ul>
+        </nav>
+
+        <section id="tic-tac-toe">
+            <h2>Хрестик-нулики</h2>
+            <div class="grid-container" onclick="handleClick(event)">
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+            </div>
+            <button id="restart">Перезапуск</button>
+        </section>
+
+        <section id="guess-number">
+            <h2>Вгадай число</h2>
+            <form id="guessForm">
+                <input type="number" id="guessInput" min="1" max="9" placeholder="Введіть число від 1 до 9">
+                <button type="button" id="guessButton">Перевірити</button>
+            </form>
+            <div id="result"></div>
+        </section>
+
+        <section id="dice-generator">
+            <h2>Генератор кубиків</h2>
+            <button onclick="generateDice()">Кидати кубик</button>
+            <div id="diceResult"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Веб-проект «GameZone».</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
