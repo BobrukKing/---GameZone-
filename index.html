@@ -1,62 +1,59 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Веб-проект «GameZone»</title>
-    <link rel="stylesheet" href="styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="GameZone — космічний хаб міні-ігор у браузері.">
+	<title>GameZone | Міні-ігри</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>«GameZone»</h1>
-    </header>
+	<div class="space-dust" aria-hidden="true"></div>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="#home" data-route="home" aria-label="GameZone — на головну">
+				<img src="logo.png" alt="GameZone Logo" class="logo-img">
+				<span>GAME<span>ZONE</span></span>
+			</a>
+			<button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span><span></span></button>
+			<nav class="main-nav" id="mainNav" aria-label="Основна навігація">
+				<a href="#home" data-route="home" class="nav-link active">Головна</a>
+				<a href="#tic-tac-toe" data-route="tic-tac-toe" class="nav-link">Хрестики-Нулики</a>
+				<a href="#guess-number" data-route="guess-number" class="nav-link">Вгадай число</a>
+				<a href="#dice-roller" data-route="dice-roller" class="nav-link">Генератор кубиків</a>
+								<a href="#snake" data-route="snake" class="nav-link">Змійка</a>
+			</nav>
+			<div class="auth-actions"><button class="login-btn" type="button" data-toast="Демо-режим: вхід скоро буде доступний">Вхід</button><button class="register-btn" type="button" data-toast="Реєстрація скоро буде доступна">Реєстрація <span>↗</span></button></div>
+		</div>
+	</header>
 
-    <main>
+	<main>
+		<section class="page-section home-section active" id="home" data-page="home">
+			<div class="hero container reveal">
+				<div class="hero-copy"><span class="eyebrow"><i></i> PLAYGROUND ONLINE</span><h1>ЛАСКАВО ПРОСИМО<br><strong>ДО GAMEZONE!</strong> <span class="hero-gamepad">🎮</span></h1><p>Твій простір для швидких партій, азартних викликів та чистого задоволення від гри.</p><div class="hero-actions"><button class="primary-btn" type="button" data-route="tic-tac-toe">Почати гру <span>→</span></button><span class="online-status"><b></b> 1 488 гравців онлайн</span></div></div>
+				<div class="hero-console" aria-hidden="true"><div class="console-ring ring-one"></div><div class="console-ring ring-two"></div><div class="hero-controller">🎮</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span></div>
+			</div>
+			<div class="container section-heading reveal"><div><span class="eyebrow"><i></i> ВИБІР ГРАВЦЯ</span><h2>Обери свою гру</h2></div><span class="heading-note">04 ігри доступні зараз</span></div>
+			<div class="games-grid container">
+				<article class="game-card card-pink reveal" data-route="tic-tac-toe" tabindex="0"><div class="card-art tic-art"><span class="art-x">×</span><span class="art-o">○</span><span class="art-grid"></span></div><div class="card-content"><div class="card-topline"><span class="game-number">01 / CLASSIC</span><span class="difficulty">1-2 ГРАВЦІ</span></div><h3>Хрестики-Нулики</h3><p>Класична битва розуму. Збери три символи в ряд і забери перемогу.</p><button class="card-btn" type="button" data-route="tic-tac-toe">Грати зараз <span>→</span></button></div></article>
+				<article class="game-card card-blue reveal" data-route="guess-number" tabindex="0"><div class="card-art guess-art"><span class="question">?</span><span class="number-glow">1 — 100</span><span class="scan-line"></span></div><div class="card-content"><div class="card-topline"><span class="game-number">02 / CHALLENGE</span><span class="difficulty">SOLO</span></div><h3>Вгадай число</h3><p>Чи зможеш прочитати думки системи та знайти загадане число?</p><button class="card-btn" type="button" data-route="guess-number">Спробувати <span>→</span></button></div></article>
+				<article class="game-card card-green reveal" data-route="dice-roller" tabindex="0"><div class="card-art dice-art"><div class="mini-die mini-die-one">⚄</div><div class="mini-die mini-die-two">⚂</div><span class="sparkle">✦</span></div><div class="card-content"><div class="card-topline"><span class="game-number">03 / RANDOM</span><span class="difficulty">1–3 КУБИКИ</span></div><h3>Генератор кубиків</h3><p>Кинь кубики та дозволь випадку вирішити, що буде далі.</p><button class="card-btn" type="button" data-route="dice-roller">Кинути кубики <span>→</span></button></div></article>
+				<article class="game-card card-purple reveal" data-route="snake" tabindex="0"><div class="card-art snake-art"><span class="snake-head">◆</span><span class="snake-food">✦</span><span class="snake-path">━━━━</span></div><div class="card-content"><div class="card-topline"><span class="game-number">04 / ARCADE</span><span class="difficulty">SOLO</span></div><h3>Змійка</h3><p>Збирай енергію, рости та побий свій рекорд на неоновій арені.</p><button class="card-btn" type="button" data-route="snake">Грати зараз <span>→</span></button></div></article>
+			</div>
+		</section>
 
-        <nav>
-            <ul>
-                <li><a href="#tic-tac-toe">Хрестик-нулики</a></li>
-                <li><a href="#guess-number">Вгадай число</a></li>
-                <li><a href="#dice-generator">Генератор кубиків</a></li>
-            </ul>
-        </nav>
+		<section class="page-section game-section" id="tic-tac-toe" data-page="tic-tac-toe"><div class="container game-layout"><div class="game-intro"><span class="eyebrow"><i></i> GAME 01 / CLASSIC</span><h1>Хрестики-<br><strong>Нулики</strong></h1><p id="ticIntro">Двоє гравців. Одне поле. Нуль місця для помилок.</p><div class="game-stats"><span><b>3×3</b> ПОЛЕ</span><span><b id="ticOpponentStat">2</b> ГРАВЦІ</span></div></div><div class="play-panel"><div class="mode-switch" role="group" aria-label="Режим гри"><button class="mode-btn active" data-mode="friend" type="button">Проти друга</button><button class="mode-btn" data-mode="bot" type="button">Проти бота</button></div><div class="difficulty-picker" id="difficultyPicker"><label for="botDifficulty">Складність</label><select id="botDifficulty"><option value="easy">Легкий</option><option value="medium">Середній</option><option value="impossible">Неможливий</option></select></div><div class="turn-indicator" id="turnIndicator">Хід: <strong class="turn-x">X</strong><span>•</span> Гравець 1</div><div class="tic-board" id="ticBoard" aria-label="Поле хрестиків-нуликів"></div><div class="game-message" id="ticMessage" aria-live="polite">Зробіть свій перший хід</div><button class="secondary-btn" id="resetTic" type="button">Почати заново <span>↻</span></button></div></div></section>
 
-        <section id="tic-tac-toe">
-            <h2>Хрестик-нулики</h2>
-            <div class="grid-container" onclick="handleClick(event)">
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-                <div class="cell"></div>
-            </div>
-            <button id="restart">Перезапуск</button>
-        </section>
+		<section class="page-section game-section" id="guess-number" data-page="guess-number"><div class="container game-layout"><div class="game-intro"><span class="eyebrow"><i></i> GAME 02 / CHALLENGE</span><h1>Вгадай<br><strong>число</strong></h1><p>Система загадала число від 1 до 100. Час перевірити інтуїцію.</p><div class="game-stats"><span><b>1–100</b> ДІАПАЗОН</span><span><b id="guessLimitStat">∞</b> СПРОБИ</span></div></div><div class="play-panel guess-panel"><div class="limit-picker" role="group" aria-label="Ліміт спроб"><span>ЛІМІТ СПРОБ</span><label><input type="radio" name="attemptLimit" value="3"> 3</label><label><input type="radio" name="attemptLimit" value="5"> 5</label><label><input type="radio" name="attemptLimit" value="10" checked> 10</label><label><input type="radio" name="attemptLimit" value="0"> ∞</label></div><div class="number-orb"><span id="guessOrb">?</span></div><p class="guess-hint" id="guessHint" aria-live="polite">Я загадав число. Твій хід.</p><div class="guess-form"><label for="guessInput">Твоя відповідь</label><div><input id="guessInput" type="number" min="1" max="100" placeholder="00" inputmode="numeric"><button class="primary-btn" id="checkGuess" type="button">Перевірити <span>→</span></button></div></div><div class="attempts">СПРОБИ <strong id="attemptCount">0</strong> <span>/</span> <strong id="attemptLimitLabel">10</strong></div><button class="secondary-btn" id="resetGuess" type="button">Зіграти знову <span>↻</span></button></div></div></section>
 
-        <section id="guess-number">
-            <h2>Вгадай число</h2>
-            <form id="guessForm">
-                <input type="number" id="guessInput" min="1" max="9" placeholder="Введіть число від 1 до 9">
-                <button type="button" id="guessButton">Перевірити</button>
-            </form>
-            <div id="result"></div>
-        </section>
-
-        <section id="dice-generator">
-            <h2>Генератор кубиків</h2>
-            <button onclick="generateDice()">Кидати кубик</button>
-            <div id="diceResult"></div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; Веб-проект «GameZone».</p>
-    </footer>
-
-    <script src="scripts.js"></script>
+		<section class="page-section game-section" id="dice-roller" data-page="dice-roller"><div class="container game-layout"><div class="game-intro"><span class="eyebrow"><i></i> GAME 03 / RANDOM</span><h1>Генератор<br><strong>кубиків</strong></h1><p>Обери кількість і кинь. Випадок вже готовий.</p><div class="game-stats"><span><b>1–3</b> КУБИКИ</span><span><b id="diceMaxScore">12</b> МАКС. ОЧОК</span></div></div><div class="play-panel dice-panel"><div class="dice-controls"><label for="diceCount">Кількість кубиків</label><select id="diceCount"><option value="1">1 кубик</option><option value="2" selected>2 кубики</option><option value="3">3 кубики</option></select><button class="primary-btn" id="rollDice" type="button">Кинути кубики <span>⚄</span></button></div><div class="dice-stage" id="diceStage" aria-live="polite"></div><div class="dice-total">СУМА <strong id="diceTotal">7</strong></div><p class="dice-status" id="diceStatus">Натисни кнопку, щоб кинути кубики</p></div></div></section>
+		<section class="page-section game-section" id="snake" data-page="snake"><div class="container game-layout"><div class="game-intro"><span class="eyebrow"><i></i> GAME 04 / ARCADE</span><h1>Класична<br><strong>змійка</strong></h1><p>Збирай енергію, уникай стін і не врізайся у власний хвіст.</p><div class="game-stats"><span><b id="snakeScore">0</b> ОЧКИ</span><span><b id="snakeHighScore">0</b> РЕКОРД</span></div></div><div class="play-panel snake-panel"><div class="snake-scoreline"><span>РАХУНОК <strong id="snakeScorePanel">0</strong></span><span>РЕКОРД <strong id="snakeHighPanel">0</strong></span></div><canvas id="snakeCanvas" width="400" height="400" aria-label="Поле гри Змійка"></canvas><p class="snake-status" id="snakeStatus">Натисни «Почати», щоб почати гру</p><div class="snake-controls"><button class="secondary-btn" id="snakeStart" type="button">Почати гру <span>▶</span></button><div class="d-pad" aria-label="Керування змійкою"><button type="button" data-direction="up">↑</button><div><button type="button" data-direction="left">←</button><button type="button" data-direction="down">↓</button><button type="button" data-direction="right">→</button></div></div></div></div></div></section>
+	</main>
+	<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#home" data-route="home"><span class="brand-mark" aria-hidden="true">⌁</span><span>GAME<span>ZONE</span></span></a><span>Грай. Перемагай. Повторюй.</span><span>© 2026 GAMEZONE Beta version</span></div></footer>
+	<div class="toast" id="toast" role="status"></div>
+	<script src="script.js"></script>
 </body>
 </html>
