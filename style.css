@@ -867,7 +867,10 @@ h1 strong {
     padding: 8px 4px;
     margin-left: auto;
     border: 0;
-    background: none;
+    background: transparent !important;
+    background-image: none !important;
+    background-size: auto !important;
+    animation: none;
   }
   .menu-toggle span {
     display: block;
